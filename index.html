@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamburgueria Artesanal | O Melhor do Pão, Carne e Queijo</title>
+    <style>
+        /* Reset e estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: #d35400;
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: #e67e22;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #e67e22;
+        }
+        
+        .logo span {
+            color: white;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            font-weight: 500;
+            font-size: 16px;
+        }
+        
+        nav ul li a:hover {
+            color: #e67e22;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e67e22;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #d35400;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        /* Posts */
+        .posts {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .post {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .post:hover {
+            transform: translateY(-5px);
+        }
+        
+        .post-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .post-content {
+            padding: 25px;
+        }
+        
+        .post-meta {
+            display: flex;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .post-meta span {
+            margin-right: 15px;
+        }
+        
+        .post-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .post-excerpt {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .read-more {
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .read-more::after {
+            content: "→";
+            margin-left: 5px;
+            transition: margin-left 0.3s;
+        }
+        
+        .read-more:hover::after {
+            margin-left: 10px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .sidebar-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e67e22;
+        }
+        
+        .about-me {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .about-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #e67e22;
+        }
+        
+        .popular-posts {
+            margin-bottom: 30px;
+        }
+        
+        .popular-post {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .popular-post:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .popular-post-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        
+        .popular-post-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .categories ul {
+            list-style: none;
+        }
+        
+        .categories ul li {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .categories ul li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .categories ul li a {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .categories ul li a span {
+            background-color: #e67e22;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .newsletter h2 {
+            margin-bottom: 15px;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+        
+        .newsletter-form button {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #d35400;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #e67e22;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #34495e;
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #e67e22;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: #ecf0f1;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #e67e22;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            font-size: 14px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 30px;
+                padding: 12px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Hamburgueria<span>Artesanal</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#">Receitas</a></li>
+                    <li><a href="#">Dicas</a></li>
+                    <li><a href="#">Restaurantes</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>O Universo dos Hambúrgueres Artesanais</h1>
+            <p>Descubra receitas incríveis, técnicas de preparo e os melhores locais para apreciar um hambúrguer de qualidade.</p>
+            <a href="#" class="btn">Ver Receitas</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Posts -->
+        <div class="posts">
+            <!-- Post 1 -->
+            <article class="post">
+                <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Hambúrguer Gourmet" class="post-img">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span>15 de Maio, 2023</span>
+                        <span>Por: Chef João Silva</span>
+                        <span>Categoria: Receitas</span>
+                    </div>
+                    <h2 class="post-title">O Segredo do Pão Perfeito para Hambúrguer</h2>
+                    <p class="post-excerpt">Descubra como fazer em casa o pão de hambúrguer ideal: macio por dentro, levemente crocante por fora e com a capacidade de absorver os sucos sem desmanchar.</p>
+                    <a href="#" class="read-more">Continuar Lendo</a>
+                </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="post">
+                <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Hambúrguer com Queijo" class="post-img">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span>10 de Maio, 2023</span>
+                        <span>Por: Chef Maria Santos</span>
+                        <span>Categoria: Dicas</span>
+                    </div>
+                    <h2 class="post-title">5 Queijos Que Transformam Seu Hambúrguer</h2>
+                    <p class="post-excerpt">Do cheddar clássico ao queijo azul ousado, explore como diferentes tipos de queijo podem elevar seu hambúrguer a outro nível de sabor e textura.</p>
+                    <a href="#" class="read-more">Continuar Lendo</a>
+                </div>
+            </article>
+
+            <!-- Post 3 -->
+            <article class="post">
+                <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Hambúrguer Vegetariano" class="post-img">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span>5 de Maio, 2023</span>
+                        <span>Por: Chef Ana Oliveira</span>
+                        <span>Categoria: Receitas</span>
+                    </div>
+                    <h2 class="post-title">Hambúrguer Vegetariano: Como Fazer Saboroso e Nutritivo</h2>
+                    <p class="post-excerpt">Aprenda a criar hambúrgueres vegetarianos que são tão saborosos quanto os tradicionais, usando ingredientes como feijão preto, grão-de-bico e cogumelos.</p>
+                    <a href="#" class="read-more">Continuar Lendo</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- About Me -->
+            <div class="about-me">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Sobre Mim" class="about-img">
+                <h3>Chef Carlos Mendes</h3>
+                <p>Especialista em hambúrgueres artesanais com mais de 10 anos de experiência. Apaixonado por criar combinações únicas de sabores.</p>
+            </div>
+
+            <!-- Popular Posts -->
+            <div class="popular-posts">
+                <h3 class="sidebar-title">Posts Populares</h3>
+                <div class="popular-post">
+                    <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Post Popular 1" class="popular-post-img">
+                    <div>
+                        <h4 class="popular-post-title">Os Melhores Molhos Caseiros</h4>
+                        <span>12 Abr, 2023</span>
+                    </div>
+                </div>
+                <div class="popular-post">
+                    <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Post Popular 2" class="popular-post-img">
+                    <div>
+                        <h4 class="popular-post-title">A Ciência da Carne Perfeita</h4>
+                        <span>28 Mar, 2023</span>
+                    </div>
+                </div>
+                <div class="popular-post">
+                    <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Post Popular 3" class="popular-post-img">
+                    <div>
+                        <h4 class="popular-post-title">Hambúrguer no Grill: Dicas Essenciais</h4>
+                        <span>15 Mar, 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories">
+                <h3 class="sidebar-title">Categorias</h3>
+                <ul>
+                    <li><a href="#">Receitas <span>12</span></a></li>
+                    <li><a href="#">Dicas de Preparo <span>8</span></a></li>
+                    <li><a href="#">Ingredientes <span>15</span></a></li>
+                    <li><a href="#">Restaurantes <span>5</span></a></li>
+                    <li><a href="#">Tendências <span>7</span></a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Assine Nossa Newsletter</h2>
+            <p>Receba receitas exclusivas, dicas e novidades do mundo dos hambúrgueres diretamente no seu e-mail.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" required>
+                <button type="submit">Assinar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre Nós</h3>
+                    <p>O Hamburgueria Artesanal é um blog dedicado a compartilhar a paixão por hambúrgueres de qualidade, com receitas, dicas e análises de restaurantes.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f">FB</i></a>
+                        <a href="#"><i class="fab fa-instagram">IG</i></a>
+                        <a href="#"><i class="fab fa-youtube">YT</i></a>
+                        <a href="#"><i class="fab fa-pinterest">PT</i></a>
+                    </div>
+                </div>
+                <div class="footer-section footer-links">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#">Sobre</a></li>
+                        <li><a href="#">Receitas</a></li>
+                        <li><a href="#">Dicas</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>Email: contato@hamburgueriaartesanal.com</p>
+                    <p>Telefone: (11) 9999-9999</p>
+                    <p>Endereço: Rua dos Hambúrgueres, 123 - São Paulo, SP</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Hamburgueria Artesanal. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
